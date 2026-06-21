@@ -18,7 +18,7 @@ import { useToast } from "@/hooks/use-toast";
 
 export function AdminLayout({ children }: { children: ReactNode }) {
   const [location, setLocation] = useLocation();
-  const { data: me, isPending, isError } = useGetMe({ query: { retry: false } });
+  const { data: me, isPending, isError } = useGetMe();
   const logoutMutation = useAdminLogout();
   const { toast } = useToast();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);

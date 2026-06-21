@@ -9,7 +9,7 @@ import { Wifi, Loader2, AlertCircle } from "lucide-react";
 
 export default function AdminLoginPage() {
   const [, setLocation] = useLocation();
-  const { data: me, isPending, isError } = useGetMe({ query: { retry: false } });
+  const { data: me, isPending, isError } = useGetMe();
   const loginMutation = useAdminLogin();
 
   const [username, setUsername] = useState("");

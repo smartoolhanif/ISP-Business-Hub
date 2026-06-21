@@ -1,0 +1,2 @@
+- [WiFi ISP chat system](chat-system.md) — Socket.io externalized in esbuild; session middleware must be extracted to shared module for socket.io sharing.
+- [DB schema push](db-push.md) — drizzle-kit push needs TTY; use executeSql() directly for new tables in non-interactive environments.

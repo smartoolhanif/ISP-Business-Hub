@@ -13,6 +13,10 @@ import AdminPackagesPage from "@/pages/admin/packages";
 import AdminTeamPage from "@/pages/admin/team";
 import AdminSettingsPage from "@/pages/admin/settings";
 import AdminAdminsPage from "@/pages/admin/admins";
+import AdminChatPage from "@/pages/admin/chat";
+import AdminChatAgentsPage from "@/pages/admin/chat-agents";
+import ChatAgentLoginPage from "@/pages/chat-agent/login";
+import ChatAgentDashboard from "@/pages/chat-agent/dashboard";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -39,6 +43,12 @@ function Router() {
       <Route path="/admin/team" component={AdminTeamPage} />
       <Route path="/admin/settings" component={AdminSettingsPage} />
       <Route path="/admin/admins" component={AdminAdminsPage} />
+      <Route path="/admin/chat" component={AdminChatPage} />
+      <Route path="/admin/chat-agents" component={AdminChatAgentsPage} />
+
+      {/* Chat Agent Routes */}
+      <Route path="/chat-agent/login" component={ChatAgentLoginPage} />
+      <Route path="/chat-agent/dashboard" component={ChatAgentDashboard} />
 
       {/* Catch-all */}
       <Route component={NotFound} />

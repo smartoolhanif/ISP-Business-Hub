@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { useGetPublicSettings } from "@workspace/api-client-react";
 import { Phone, MessageCircle, Mail, Facebook, Wifi, Menu, X, ChevronUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ChatWidget } from "@/components/ChatWidget";
 
 export function PublicLayout({ children }: { children: ReactNode }) {
   const { data: settings } = useGetPublicSettings();
@@ -210,6 +211,9 @@ export function PublicLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
       </footer>
+
+      {/* Live Chat Widget */}
+      <ChatWidget />
 
       {/* Floating Action Buttons */}
       <div className="fixed bottom-6 right-4 flex flex-col gap-3 z-50">

@@ -1,0 +1,228 @@
+Build a complete production-ready WiFi ISP Business Website using PHP 8+, MySQL, HTML5, CSS3, JavaScript and Bootstrap 5.
+
+IMPORTANT REQUIREMENTS:
+
+1. Generate FULL SOURCE CODE for every file.
+2. Do not leave placeholders, TODO comments or incomplete sections.
+3. Create all SQL tables and provide database.sql.
+4. Project must be cPanel hosting ready.
+5. Use mysqli prepared statements.
+6. Implement proper validation and security.
+7. Fix all coding issues before generating final code.
+8. Generate clean folder structure.
+9. Mobile responsive design required.
+10. No account registration for customers.
+11. Only Admin Login System.
+
+PROJECT NAME:
+WiFi Service Website
+
+PACKAGE NAME:
+com.wifi.service
+
+=================================================
+PUBLIC WEBSITE
+=================================================
+
+HOME PAGE:
+- Company logo
+- Company name
+- Hero banner
+- About company section
+- Why choose us section
+- Internet service features
+- Contact section
+- WhatsApp floating button
+- Call floating button
+
+PACKAGE PAGE:
+Admin can Add/Edit/Delete packages.
+
+Each package contains:
+- Image
+- Package Name
+- Internet Speed
+- Monthly Price
+- Installation Charge
+- Description
+- WhatsApp Order Button
+- Call Button
+
+TEAM PAGE:
+Display two or more owners/staff.
+
+Fields:
+- Photo
+- Name
+- Designation
+- Phone Number
+- WhatsApp Number
+- Description
+
+CONTACT PAGE:
+- Address
+- Phone
+- WhatsApp
+- Email
+- Google Map
+- Facebook Page
+
+FOOTER:
+- Dynamic footer text from admin panel.
+
+=================================================
+ADMIN PANEL
+=================================================
+
+LOGIN:
+- Username
+- Password
+- Session login
+- Logout
+
+DASHBOARD:
+- Total Packages
+- Total Team Members
+- Total Admins
+- Last Login
+- Website Statistics
+
+PACKAGE MANAGEMENT:
+- Add Package
+- Edit Package
+- Delete Package
+- Upload Image
+
+TEAM MANAGEMENT:
+- Add Member
+- Edit Member
+- Delete Member
+- Upload Photo
+
+WEBSITE SETTINGS:
+- Website Name
+- Logo
+- Favicon
+- Banner
+- About Text
+- Contact Number
+- WhatsApp Number
+- Email
+- Facebook Link
+- Google Map Embed
+- Footer Text
+
+ADMIN MANAGEMENT:
+
+ROLE 1:
+Super Admin
+Permissions:
+- Full Access
+- Create Admin
+- Edit Admin
+- Delete Admin
+
+ROLE 2:
+Admin
+Permissions:
+- Manage Packages
+- Manage Team
+- Manage Settings
+
+Create Admin Form:
+- Full Name
+- Username
+- Password
+- Role
+
+=================================================
+DATABASE TABLES
+=================================================
+
+admins
+- id
+- full_name
+- username
+- password
+- role
+- status
+- last_login
+- created_at
+
+packages
+- id
+- image
+- package_name
+- speed
+- price
+- installation_charge
+- description
+- created_at
+
+team_members
+- id
+- photo
+- name
+- designation
+- phone
+- whatsapp
+- description
+- created_at
+
+settings
+- id
+- website_name
+- logo
+- favicon
+- banner
+- about_text
+- contact_number
+- whatsapp_number
+- email
+- facebook_link
+- google_map
+- footer_text
+
+activity_logs
+- id
+- admin_id
+- action
+- created_at
+
+=================================================
+SECURITY
+=================================================
+
+- Password Hashing
+- Prepared Statements
+- CSRF Protection
+- XSS Protection
+- Session Protection
+- Secure Login
+- File Upload Validation
+- SQL Injection Protection
+
+=================================================
+FILE STRUCTURE
+=================================================
+
+/admin
+/assets
+/uploads
+/config
+/includes
+
+Generate:
+- Complete PHP source code
+- Complete SQL file
+- Complete CSS file
+- Complete JavaScript file
+- Installation guide
+- Database configuration file
+
+Default Super Admin:
+
+Username: admin
+Password: admin123
+
+Create the entire project as a downloadable ZIP-ready source code package.

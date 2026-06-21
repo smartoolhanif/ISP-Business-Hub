@@ -1,22 +1,35 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: WiFi ISP Business Website API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: public
+    description: Public website endpoints
+  - name: auth
+    description: Admin authentication
+  - name: packages
+    description: Package management
+  - name: team
+    description: Team member management
+  - name: settings
+    description: Website settings
+  - name: admins
+    description: Admin user management
+  - name: stats
+    description: Dashboard statistics
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +37,457 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # ─── Public endpoints ────────────────────────────────────────────────────────
+  /public/packages:
+    get:
+      operationId: listPublicPackages
+      tags: [public]
+      summary: List all active packages for public display
+      responses:
+        "200":
+          description: List of packages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Package"
+
+  /public/team:
+    get:
+      operationId: listPublicTeam
+      tags: [public]
+      summary: List all team members for public display
+      responses:
+        "200":
+          description: List of team members
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TeamMember"
+
+  /public/settings:
+    get:
+      operationId: getPublicSettings
+      tags: [public]
+      summary: Get website settings for public display
+      responses:
+        "200":
+          description: Website settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Settings"
+
+  # ─── Auth ─────────────────────────────────────────────────────────────────
+  /auth/login:
+    post:
+      operationId: adminLogin
+      tags: [auth]
+      summary: Admin login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminSession"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/logout:
+    post:
+      operationId: adminLogout
+      tags: [auth]
+      summary: Admin logout
+      responses:
+        "200":
+          description: Logged out
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      summary: Get current admin session
+      responses:
+        "200":
+          description: Current admin info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminSession"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  # ─── Packages ─────────────────────────────────────────────────────────────
+  /packages:
+    get:
+      operationId: listPackages
+      tags: [packages]
+      summary: List all packages (admin)
+      responses:
+        "200":
+          description: List of packages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Package"
+    post:
+      operationId: createPackage
+      tags: [packages]
+      summary: Create a new package
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PackageInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Package"
+
+  /packages/{id}:
+    get:
+      operationId: getPackage
+      tags: [packages]
+      summary: Get a package by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Package
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Package"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updatePackage
+      tags: [packages]
+      summary: Update a package
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PackageUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Package"
+    delete:
+      operationId: deletePackage
+      tags: [packages]
+      summary: Delete a package
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  # ─── Team Members ──────────────────────────────────────────────────────────
+  /team:
+    get:
+      operationId: listTeamMembers
+      tags: [team]
+      summary: List all team members (admin)
+      responses:
+        "200":
+          description: List of team members
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TeamMember"
+    post:
+      operationId: createTeamMember
+      tags: [team]
+      summary: Create a team member
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TeamMemberInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeamMember"
+
+  /team/{id}:
+    get:
+      operationId: getTeamMember
+      tags: [team]
+      summary: Get a team member by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Team member
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeamMember"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateTeamMember
+      tags: [team]
+      summary: Update a team member
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TeamMemberUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TeamMember"
+    delete:
+      operationId: deleteTeamMember
+      tags: [team]
+      summary: Delete a team member
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  # ─── Settings ─────────────────────────────────────────────────────────────
+  /settings:
+    get:
+      operationId: getSettings
+      tags: [settings]
+      summary: Get website settings
+      responses:
+        "200":
+          description: Settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Settings"
+    patch:
+      operationId: updateSettings
+      tags: [settings]
+      summary: Update website settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SettingsUpdate"
+      responses:
+        "200":
+          description: Updated settings
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Settings"
+
+  # ─── Admin management ──────────────────────────────────────────────────────
+  /admins:
+    get:
+      operationId: listAdmins
+      tags: [admins]
+      summary: List all admin users (super admin only)
+      responses:
+        "200":
+          description: List of admins
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Admin"
+    post:
+      operationId: createAdmin
+      tags: [admins]
+      summary: Create an admin user (super admin only)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Admin"
+
+  /admins/{id}:
+    get:
+      operationId: getAdmin
+      tags: [admins]
+      summary: Get an admin by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Admin
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Admin"
+    patch:
+      operationId: updateAdmin
+      tags: [admins]
+      summary: Update an admin user (super admin only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AdminUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Admin"
+    delete:
+      operationId: deleteAdmin
+      tags: [admins]
+      summary: Delete an admin user (super admin only)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  # ─── Dashboard stats ────────────────────────────────────────────────────────
+  /stats/dashboard:
+    get:
+      operationId: getDashboardStats
+      tags: [stats]
+      summary: Get dashboard statistics
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /stats/activity:
+    get:
+      operationId: getRecentActivity
+      tags: [stats]
+      summary: Get recent admin activity log
+      responses:
+        "200":
+          description: Recent activity
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityLog"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +495,293 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required: [error]
+
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required: [success]
+
+    # ─── Auth ─────────────────────────────────────────────────────────────
+    LoginInput:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+      required: [username, password]
+
+    AdminSession:
+      type: object
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        username:
+          type: string
+        role:
+          type: string
+          enum: [super_admin, admin]
+        lastLogin:
+          type: ["string", "null"]
+      required: [id, fullName, username, role]
+
+    # ─── Package ──────────────────────────────────────────────────────────
+    Package:
+      type: object
+      properties:
+        id:
+          type: integer
+        image:
+          type: ["string", "null"]
+        packageName:
+          type: string
+        speed:
+          type: string
+        price:
+          type: number
+        installationCharge:
+          type: number
+        description:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required: [id, packageName, speed, price, installationCharge, createdAt]
+
+    PackageInput:
+      type: object
+      properties:
+        image:
+          type: ["string", "null"]
+        packageName:
+          type: string
+        speed:
+          type: string
+        price:
+          type: number
+        installationCharge:
+          type: number
+        description:
+          type: ["string", "null"]
+      required: [packageName, speed, price, installationCharge]
+
+    PackageUpdate:
+      type: object
+      properties:
+        image:
+          type: ["string", "null"]
+        packageName:
+          type: string
+        speed:
+          type: string
+        price:
+          type: number
+        installationCharge:
+          type: number
+        description:
+          type: ["string", "null"]
+
+    # ─── Team Member ──────────────────────────────────────────────────────
+    TeamMember:
+      type: object
+      properties:
+        id:
+          type: integer
+        photo:
+          type: ["string", "null"]
+        name:
+          type: string
+        designation:
+          type: string
+        phone:
+          type: string
+        whatsapp:
+          type: string
+        description:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required: [id, name, designation, phone, whatsapp, createdAt]
+
+    TeamMemberInput:
+      type: object
+      properties:
+        photo:
+          type: ["string", "null"]
+        name:
+          type: string
+        designation:
+          type: string
+        phone:
+          type: string
+        whatsapp:
+          type: string
+        description:
+          type: ["string", "null"]
+      required: [name, designation, phone, whatsapp]
+
+    TeamMemberUpdate:
+      type: object
+      properties:
+        photo:
+          type: ["string", "null"]
+        name:
+          type: string
+        designation:
+          type: string
+        phone:
+          type: string
+        whatsapp:
+          type: string
+        description:
+          type: ["string", "null"]
+
+    # ─── Settings ──────────────────────────────────────────────────────────
+    Settings:
+      type: object
+      properties:
+        id:
+          type: integer
+        websiteName:
+          type: string
+        logo:
+          type: ["string", "null"]
+        favicon:
+          type: ["string", "null"]
+        banner:
+          type: ["string", "null"]
+        aboutText:
+          type: ["string", "null"]
+        contactNumber:
+          type: ["string", "null"]
+        whatsappNumber:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        facebookLink:
+          type: ["string", "null"]
+        googleMap:
+          type: ["string", "null"]
+        footerText:
+          type: ["string", "null"]
+      required: [id, websiteName]
+
+    SettingsUpdate:
+      type: object
+      properties:
+        websiteName:
+          type: string
+        logo:
+          type: ["string", "null"]
+        favicon:
+          type: ["string", "null"]
+        banner:
+          type: ["string", "null"]
+        aboutText:
+          type: ["string", "null"]
+        contactNumber:
+          type: ["string", "null"]
+        whatsappNumber:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        facebookLink:
+          type: ["string", "null"]
+        googleMap:
+          type: ["string", "null"]
+        footerText:
+          type: ["string", "null"]
+
+    # ─── Admin ────────────────────────────────────────────────────────────
+    Admin:
+      type: object
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        username:
+          type: string
+        role:
+          type: string
+          enum: [super_admin, admin]
+        status:
+          type: string
+          enum: [active, inactive]
+        lastLogin:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required: [id, fullName, username, role, status, createdAt]
+
+    AdminInput:
+      type: object
+      properties:
+        fullName:
+          type: string
+        username:
+          type: string
+        password:
+          type: string
+        role:
+          type: string
+          enum: [super_admin, admin]
+      required: [fullName, username, password, role]
+
+    AdminUpdate:
+      type: object
+      properties:
+        fullName:
+          type: string
+        username:
+          type: string
+        password:
+          type: ["string", "null"]
+        role:
+          type: string
+          enum: [super_admin, admin]
+        status:
+          type: string
+          enum: [active, inactive]
+
+    # ─── Dashboard Stats ──────────────────────────────────────────────────
+    DashboardStats:
+      type: object
+      properties:
+        totalPackages:
+          type: integer
+        totalTeamMembers:
+          type: integer
+        totalAdmins:
+          type: integer
+        currentAdmin:
+          $ref: "#/components/schemas/AdminSession"
+      required: [totalPackages, totalTeamMembers, totalAdmins, currentAdmin]
+
+    ActivityLog:
+      type: object
+      properties:
+        id:
+          type: integer
+        adminId:
+          type: integer
+        adminName:
+          type: string
+        action:
+          type: string
+        createdAt:
+          type: string
+      required: [id, adminId, adminName, action, createdAt]

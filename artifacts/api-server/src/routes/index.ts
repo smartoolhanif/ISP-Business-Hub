@@ -1,8 +1,22 @@
 import { Router, type IRouter } from "express";
 import healthRouter from "./health";
+import { publicRouter } from "./public";
+import { authRouter } from "./auth";
+import { packagesRouter } from "./packages";
+import { teamRouter } from "./team";
+import { settingsRouter } from "./settings";
+import { adminsRouter } from "./admins";
+import { statsRouter } from "./stats";
 
 const router: IRouter = Router();
 
 router.use(healthRouter);
+router.use("/public", publicRouter);
+router.use("/auth", authRouter);
+router.use("/packages", packagesRouter);
+router.use("/team", teamRouter);
+router.use("/settings", settingsRouter);
+router.use("/admins", adminsRouter);
+router.use("/stats", statsRouter);
 
 export default router;

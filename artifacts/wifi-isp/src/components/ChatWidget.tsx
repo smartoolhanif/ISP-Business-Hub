@@ -104,16 +104,6 @@ export function ChatWidget() {
     setInput("");
     setSending(true);
 
-    const tempMsg: ChatMessage = {
-      id: Date.now(),
-      sessionId: session.id,
-      senderType: "guest",
-      senderName: guestName,
-      content,
-      createdAt: new Date().toISOString(),
-    };
-    setMessages((prev) => [...prev, tempMsg]);
-
     try {
       const socket = getChatSocket();
       socket.emit("chat:send_message", {

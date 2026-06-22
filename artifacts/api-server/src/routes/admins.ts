@@ -63,7 +63,7 @@ router.post("/", requireSuperAdmin, async (req, res) => {
 
 router.get("/:id", requireSuperAdmin, async (req, res) => {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(String(req.params.id));
     const [admin] = await db.select().from(adminsTable).where(eq(adminsTable.id, id));
     if (!admin) return res.status(404).json({ error: "Admin not found" });
     res.json(toAdminResponse(admin));
@@ -75,7 +75,7 @@ router.get("/:id", requireSuperAdmin, async (req, res) => {
 
 router.patch("/:id", requireSuperAdmin, async (req, res) => {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(String(req.params.id));
     const { fullName, username, password, role, status } = req.body;
     const updates: Partial<typeof adminsTable.$inferInsert> = {};
     if (fullName !== undefined) updates.fullName = fullName;
@@ -104,7 +104,7 @@ router.patch("/:id", requireSuperAdmin, async (req, res) => {
 
 router.delete("/:id", requireSuperAdmin, async (req, res) => {
   try {
-    const id = parseInt(req.params.id);
+    const id = parseInt(String(req.params.id));
     const actingAdminId = (req.session as any).adminId;
     if (id === actingAdminId) {
       return res.status(400).json({ error: "Cannot delete your own account" });
